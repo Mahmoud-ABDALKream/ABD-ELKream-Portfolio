@@ -6,12 +6,16 @@ export default function About() {
   const { ref, isVisible } = useScrollAnimation()
 
   return (
-    <section ref={ref} id="about" className={`py-20 md:py-32 bg-primary/5 fade-in-up ${isVisible ? "visible" : ""}`}>
+    <section
+      ref={ref}
+      id="about"
+      className={`py-16 sm:py-20 md:py-32 bg-primary/5 fade-in-up ${isVisible ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-start">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">About Me</h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">About Me</h2>
+            <div className="space-y-3 sm:space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
               <p>
                 I'm Mahmoud ABD ELKream, an IT student at Borg El Arab University of Technology in Alexandria, Egypt. As
                 a passionate Front-End Developer and Product Designer, I combine creativity and technical expertise to
@@ -35,14 +39,16 @@ export default function About() {
             </div>
           </div>
 
-          <div className="bg-card border border-border rounded-xl p-8 space-y-6">
+          <div className="w-full bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-8 space-y-6">
             <div>
-              <h3 className="text-sm font-mono text-accent uppercase tracking-widest mb-2">Core Skills</h3>
+              <h3 className="text-xs sm:text-sm font-mono text-accent uppercase tracking-widest mb-2 sm:mb-3">
+                Core Skills
+              </h3>
               <div className="flex flex-wrap gap-2">
                 {["React", "Node.js", "Laravel", "TypeScript", "Tailwind CSS", "UI/UX Design", "Figma"].map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1 bg-primary/10 text-foreground text-sm rounded-full border border-border/50"
+                    className="px-3 py-1 bg-primary/10 text-foreground text-xs sm:text-sm rounded-full border border-border/50"
                   >
                     {skill}
                   </span>
@@ -51,8 +57,10 @@ export default function About() {
             </div>
 
             <div>
-              <h3 className="text-sm font-mono text-accent uppercase tracking-widest mb-2">Experience</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
+              <h3 className="text-xs sm:text-sm font-mono text-accent uppercase tracking-widest mb-2 sm:mb-3">
+                Experience
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
                 <li>• Co-Founder and UI/UX Designer — XOperations (2025–present)</li>
                 <li>
                   • Volunteer UI/UX Designer leader & Front-End dev leader — TEDx Dokki Youth (Mar 2025 – Aug 2025)
@@ -64,8 +72,10 @@ export default function About() {
             </div>
 
             <div>
-              <h3 className="text-sm font-mono text-accent uppercase tracking-widest mb-2">Location</h3>
-              <p className="text-sm text-muted-foreground">Alexandria, Egypt</p>
+              <h3 className="text-xs sm:text-sm font-mono text-accent uppercase tracking-widest mb-2 sm:mb-3">
+                Location
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground">Alexandria, Egypt</p>
             </div>
           </div>
         </div>

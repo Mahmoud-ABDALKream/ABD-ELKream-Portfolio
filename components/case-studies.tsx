@@ -9,17 +9,17 @@ export default function CaseStudies() {
     <section
       ref={ref}
       id="case-studies"
-      className={`py-20 md:py-32 bg-primary/5 fade-in-up ${isVisible ? "visible" : ""}`}
+      className={`py-16 sm:py-20 md:py-32 bg-primary/5 fade-in-up ${isVisible ? "visible" : ""}`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">Case Studies</h2>
-          <p className="text-lg text-muted-foreground">
+        <div className="mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">Case Studies</h2>
+          <p className="text-base sm:text-lg text-muted-foreground">
             In-depth analysis of competitions and projects I've worked on.
           </p>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-8 sm:space-y-12">
           {[
             {
               title: "Aqua Flow — Smart Energy Conversion System",
@@ -82,15 +82,15 @@ export default function CaseStudies() {
               results: ["Public Presentation", "Innovation Showcase", "Product Design"],
             },
           ].map((study, index) => (
-            <div key={index} className="border-l-2 border-accent pl-8 py-4">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-2xl font-bold">{study.title}</h3>
-                <span className="text-accent font-mono">{study.year}</span>
+            <div key={index} className="border-l-2 border-accent pl-4 sm:pl-8 py-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 mb-2 sm:mb-3">
+                <h3 className="text-lg sm:text-2xl font-bold">{study.title}</h3>
+                <span className="text-accent font-mono text-sm sm:text-base">{study.year}</span>
               </div>
-              <p className="text-muted-foreground mb-4">{study.description}</p>
-              <div className="flex flex-wrap gap-3">
+              <p className="text-muted-foreground mb-3 sm:mb-4 text-sm sm:text-base">{study.description}</p>
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 {study.results.map((result) => (
-                  <span key={result} className="text-sm px-3 py-1 bg-accent/10 text-accent rounded-full">
+                  <span key={result} className="text-xs sm:text-sm px-3 py-1 bg-accent/10 text-accent rounded-full">
                     {result}
                   </span>
                 ))}

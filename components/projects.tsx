@@ -102,11 +102,11 @@ export default function Projects() {
         {featuredProject && (
           <Link
             href={`/projects/${featuredProject.slug}`}
-            className="group mb-16 block rounded-xl overflow-hidden border border-border hover:border-accent/50 transition-all duration-300"
+            className="group mb-12 sm:mb-16 block rounded-lg sm:rounded-xl overflow-hidden border border-border hover:border-accent/50 transition-all duration-300"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 min-h-96">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 min-h-64 sm:min-h-96">
               {/* Image */}
-              <div className="relative h-64 md:h-full overflow-hidden bg-primary/10">
+              <div className="relative h-48 sm:h-64 md:h-full overflow-hidden bg-primary/10">
                 <img
                   src={featuredProject.image || "/placeholder.svg"}
                   alt={featuredProject.title}
@@ -115,14 +115,16 @@ export default function Projects() {
               </div>
 
               {/* Content */}
-              <div className="p-8 md:p-12 flex flex-col justify-center bg-card">
-                <span className="text-xs px-3 py-1 bg-accent/10 text-accent rounded-full font-medium capitalize w-fit mb-4">
+              <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-card">
+                <span className="text-xs px-3 py-1 bg-accent/10 text-accent rounded-full font-medium capitalize w-fit mb-3 sm:mb-4">
                   {featuredProject.category}
                 </span>
-                <h3 className="text-3xl md:text-4xl font-bold mb-4">{featuredProject.title}</h3>
-                <p className="text-muted-foreground mb-6 text-base leading-relaxed">{featuredProject.description}</p>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">{featuredProject.title}</h3>
+                <p className="text-muted-foreground mb-4 sm:mb-6 text-sm sm:text-base leading-relaxed">
+                  {featuredProject.description}
+                </p>
 
-                <div className="flex flex-wrap gap-2 mb-8">
+                <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
                   {featuredProject.tags.map((tag) => (
                     <span
                       key={tag}
@@ -142,14 +144,14 @@ export default function Projects() {
           </Link>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {otherProjects.map((project, index) => (
             <Link
               key={index}
               href={`/projects/${project.slug}`}
               className="group bg-card border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-all duration-300"
             >
-              <div className="relative h-48 overflow-hidden bg-primary/10">
+              <div className="relative h-40 sm:h-48 overflow-hidden bg-primary/10">
                 <img
                   src={project.image || "/placeholder.svg"}
                   alt={project.title}
@@ -157,14 +159,14 @@ export default function Projects() {
                 />
               </div>
 
-              <div className="p-5 space-y-3">
+              <div className="p-4 sm:p-5 space-y-2 sm:space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-lg font-bold leading-tight flex-1">{project.title}</h3>
+                  <h3 className="text-base sm:text-lg font-bold leading-tight flex-1">{project.title}</h3>
                   <span className="text-xs px-2 py-1 bg-accent/10 text-accent rounded font-medium capitalize whitespace-nowrap">
                     {project.category}
                   </span>
                 </div>
-                <p className="text-muted-foreground text-sm line-clamp-2">{project.description}</p>
+                <p className="text-muted-foreground text-xs sm:text-sm line-clamp-2">{project.description}</p>
 
                 <div className="flex items-center gap-2 text-accent text-sm font-medium pt-2">
                   <ExternalLink size={16} />
