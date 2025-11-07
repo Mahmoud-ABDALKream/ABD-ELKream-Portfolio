@@ -161,7 +161,7 @@ const aura = {
   id: "aura",
   title: "AURA (Aqua Flow) – Smart Water Control System",
   excerpt:
-    "An innovative IoT-based system that redefines household and business water management through real-time monitoring, temperature control, and mobile automation.",
+    "An innovative IoT-based system that redefines how households and businesses manage water through real-time monitoring, temperature control, and mobile automation.",
   category: "IoT | Sustainability | Smart Homes",
   date: "2024",
   content: `<strong>Where Technology Meets Tranquility</strong>
@@ -250,12 +250,14 @@ AURA proves that sustainability doesn't have to sacrifice convenience — techno
   ],
 }
 
-const BlogPost = ({ params }) => {
-  const postId = params?.id || "medoniq"
+export default async function BlogPost({ params }) {
+  const { id } = await params
+  const postId = id || "medoniq"
+
   const posts = {
     medoniq,
     cascade,
-    aura, // Added aura to posts mapping
+    aura,
   }
 
   const post = posts[postId] || medoniq
@@ -316,5 +318,3 @@ const BlogPost = ({ params }) => {
     </main>
   )
 }
-
-export default BlogPost
