@@ -1,0 +1,4 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "NEXT_ADAPTER_PATH= next build"
+}
