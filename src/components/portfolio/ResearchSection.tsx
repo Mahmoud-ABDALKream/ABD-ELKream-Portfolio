@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeader from './SectionHeader';
+import SecureCodeLogo from './SecureCodeLogo';
 
 const caseStudies = [
   {
@@ -127,7 +128,11 @@ function CaseStudyCard({ study, isActive, onClick }: { study: typeof caseStudies
       data-cursor-pointer
     >
       <div className="mb-1.5 flex items-center gap-3">
-        <span className="text-lg leading-none">{study.icon}</span>
+        {study.id === 'securecode' ? (
+          <SecureCodeLogo size={22} />
+        ) : (
+          <span className="text-lg leading-none">{study.icon}</span>
+        )}
         <div>
           <h3 className="text-[15px] font-semibold text-white">{study.title}</h3>
           <p className="text-xs text-white/40">{study.tagline}</p>
@@ -205,7 +210,11 @@ export default function ResearchSection() {
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl"
                     style={{ backgroundColor: `${study.color}14` }}
                   >
-                    {study.icon}
+                    {study.id === 'securecode' ? (
+                      <SecureCodeLogo size={32} />
+                    ) : (
+                      study.icon
+                    )}
                   </div>
                   <div>
                     <h3 className="text-xl font-semibold tracking-tight text-white md:text-2xl">{study.title}</h3>

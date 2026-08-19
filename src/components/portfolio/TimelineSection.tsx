@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import SectionHeader from './SectionHeader';
+import SecureCodeLogo from './SecureCodeLogo';
 
 const timelineEvents = [
   {
@@ -92,7 +93,11 @@ function TimelineItem({ event, index }: { event: typeof timelineEvents[0]; index
           className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 md:p-6"
         >
           <div className="mb-3 flex items-center gap-3">
-            <span className="text-lg leading-none">{event.icon}</span>
+            {event.title.includes('SecureCode') ? (
+              <SecureCodeLogo size={22} />
+            ) : (
+              <span className="text-lg leading-none">{event.icon}</span>
+            )}
             <span
               className="rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-wide"
               style={{

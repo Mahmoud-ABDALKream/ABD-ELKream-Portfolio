@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 import Image from 'next/image';
 import { CURRENT_ROLE } from '@/lib/identity';
 import { scrollToId } from '@/lib/scroll';
+import SecureCodeLogo from './SecureCodeLogo';
 
 const roles = [
   CURRENT_ROLE,
@@ -228,7 +229,7 @@ export default function HeroSection() {
             className="mb-6"
           >
             <span className="inline-flex max-w-[22rem] items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-center text-[11px] leading-snug text-white/50 sm:max-w-none sm:px-3.5">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+              <SecureCodeLogo size={16} />
               {CURRENT_ROLE}
             </span>
           </motion.div>
