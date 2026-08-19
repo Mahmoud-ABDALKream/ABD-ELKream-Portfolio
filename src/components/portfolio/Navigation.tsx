@@ -123,7 +123,7 @@ export default function Navigation() {
           <div className="hidden items-center gap-2 lg:flex">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.03] px-3 py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span className="text-[11px] text-white/45">Open to work</span>
+              <span className="text-[11px] text-white/45">SecureCode</span>
             </span>
           </div>
 

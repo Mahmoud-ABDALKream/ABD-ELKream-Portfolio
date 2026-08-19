@@ -2,13 +2,14 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { CURRENT_ROLE, SECURECODE_URL, XOPERATIONS_URL } from '@/lib/identity';
 import SectionHeader from './SectionHeader';
 
 const terminalLines = [
   { text: '$ whoami', type: 'command' as const },
   { text: 'mahmoud-abdelkream', type: 'output' as const },
   { text: '$ cat role.txt', type: 'command' as const },
-  { text: 'Co-Founder & UI/UX Designer @ XOperations', type: 'output' as const },
+  { text: CURRENT_ROLE, type: 'output' as const },
   { text: '$ echo $STATUS', type: 'command' as const },
   { text: 'Available for internships · research · collaborations', type: 'output' as const },
   { text: '$ cat mission.txt', type: 'command' as const },
@@ -39,14 +40,14 @@ const socialLinks = [
     color: '#0077b5',
   },
   {
-    name: 'Portfolio',
+    name: 'SecureCode',
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
       </svg>
     ),
-    url: 'https://mahmoud-ahmed-abdelkream.vercel.app/',
-    color: '#0EA5E9',
+    url: SECURECODE_URL,
+    color: '#10B981',
   },
   {
     name: 'XOperations',
@@ -55,7 +56,7 @@ const socialLinks = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
       </svg>
     ),
-    url: 'https://lnkd.in/dcH_Khny',
+    url: XOPERATIONS_URL,
     color: '#0EA5E9',
   },
   {
@@ -99,7 +100,7 @@ export default function ContactSection() {
           label="Contact"
           title="Let's build something"
           highlight="that matters"
-          description="Open to internships, research, and collaborations."
+          description="Co-Founder | AI & Business Researcher @ SecureCode. Open to internships, research, and collaborations."
         />
 
         <div className="grid gap-5 md:grid-cols-2">

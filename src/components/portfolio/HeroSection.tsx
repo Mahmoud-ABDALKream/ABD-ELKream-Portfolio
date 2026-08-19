@@ -3,9 +3,11 @@
 import { useEffect, useState, useCallback } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import Image from 'next/image';
+import { CURRENT_ROLE } from '@/lib/identity';
 import { scrollToId } from '@/lib/scroll';
 
 const roles = [
+  CURRENT_ROLE,
   'Co-Founder & UI/UX Designer @ XOperations',
   'Front-End Developer',
   'HealthTech & IoT Builder',
@@ -225,9 +227,9 @@ export default function HeroSection() {
             transition={{ delay: 1.85, duration: 0.6 }}
             className="mb-6"
           >
-            <span className="inline-flex max-w-[19rem] items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-center text-[11px] leading-snug text-white/50 sm:max-w-none sm:px-3.5">
+            <span className="inline-flex max-w-[22rem] items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-center text-[11px] leading-snug text-white/50 sm:max-w-none sm:px-3.5">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-              Open to internships, research & collaborations
+              {CURRENT_ROLE}
             </span>
           </motion.div>
 
@@ -259,7 +261,7 @@ export default function HeroSection() {
             transition={{ delay: 2.65, duration: 0.65 }}
             className="mt-5 max-w-lg text-[15px] leading-7 text-white/45"
           >
-            Building HealthTech, IoT, and product systems from Alexandria. IT student at Borg El Arab University of Technology.
+            Co-Founder | AI & Business Researcher at SecureCode. Building HealthTech, IoT, and product systems from Alexandria. IT student at Borg El Arab University of Technology.
           </motion.p>
 
           <motion.div

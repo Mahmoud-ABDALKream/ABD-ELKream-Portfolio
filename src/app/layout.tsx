@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { CURRENT_ROLE } from "@/lib/identity";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,17 +22,17 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Mahmoud ABD ELKream | Co-Founder & UI/UX Designer @ XOperations",
-  description: "Co-Founder & UI/UX Designer at XOperations · Front-End Developer · HealthTech & IoT Builder · IT Student at Borg El Arab University of Technology · Alexandria, Egypt",
-  keywords: ["Front-End Developer", "UI/UX Designer", "HealthTech", "IoT", "Startup Founder", "XOperations", "Portfolio", "Mahmoud ABD ELKream", "AAFFIAT"],
+  title: `Mahmoud ABD ELKream | ${CURRENT_ROLE}`,
+  description: `${CURRENT_ROLE} · Front-End Developer · HealthTech & IoT Builder · IT Student at Borg El Arab University of Technology · Alexandria, Egypt`,
+  keywords: ["Front-End Developer", "UI/UX Designer", "HealthTech", "IoT", "Startup Founder", "SecureCode", "XOperations", "Portfolio", "Mahmoud ABD ELKream", "AAFFIAT"],
   authors: [{ name: "Mahmoud ABD ELKream" }],
   icons: {
     icon: "/logo.svg",
     apple: "/projects/profile-photo.png",
   },
   openGraph: {
-    title: "Mahmoud ABD ELKream | Co-Founder & UI/UX Designer @ XOperations",
-    description: "From winning 1st place for Egypt at AAFFIAT to building products serving 1,000+ users. A portfolio of purpose-driven innovation.",
+    title: `Mahmoud ABD ELKream | ${CURRENT_ROLE}`,
+    description: `${CURRENT_ROLE}. From winning 1st place for Egypt at AAFFIAT to building products serving 1,000+ users.`,
     type: "website",
   },
 };

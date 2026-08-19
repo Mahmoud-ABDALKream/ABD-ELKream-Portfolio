@@ -18,7 +18,7 @@ const values = [
   },
   {
     title: 'Impact-driven lead',
-    description: "As Co-Founder of XOperations, 1st place for Egypt at AAFFIAT, and design lead for TEDx Dokki Youth, I lead with empathy and a bias toward work that serves real people.",
+    description: "As Co-Founder | AI & Business Researcher at SecureCode, Co-Founder of XOperations, 1st place for Egypt at AAFFIAT, and design lead for TEDx Dokki Youth, I lead with empathy and a bias toward work that serves real people.",
   },
 ];
 
@@ -54,6 +54,11 @@ export default function WhyMeSection() {
             <p>
               Since then I co-founded XOperations:{' '}
               <span className="text-white">1st place for Egypt at AAFFIAT</span>, honored by the Minister of Communications. I shipped Medoniq, Prepify for 1,000+ students, and IoT systems for water conservation.
+            </p>
+            <p>
+              My current role is{' '}
+              <span className="text-white">Co-Founder | AI & Business Researcher @ SecureCode</span>
+              , building AI-assisted development with security at the core.
             </p>
             <p>
               I&apos;m looking for a university that can be a launchpad, where this work can scale from{' '}

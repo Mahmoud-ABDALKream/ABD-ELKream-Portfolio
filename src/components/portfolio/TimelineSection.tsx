@@ -55,9 +55,16 @@ const timelineEvents = [
     color: '#10B981',
   },
   {
+    year: '2026',
+    title: 'Co-Founder @ SecureCode',
+    description: 'Current role: Co-Founder | AI & Business Researcher at SecureCode. Full-time in Alexandria, building the product at usesecurecode.tech so teams can ship AI-assisted code without giving up security.',
+    icon: '🛡️',
+    color: '#22C55E',
+  },
+  {
     year: 'Future',
     title: 'Global Impact Vision',
-    description: 'Applying to top international universities. Scaling Medoniq to serve underserved communities. Building AI-powered healthcare solutions. Expanding XOperations into a student community powerhouse.',
+    description: 'Applying to top international universities. Scaling SecureCode and Medoniq. Building AI-powered healthcare solutions. Expanding XOperations into a student community powerhouse.',
     icon: '🌟',
     color: '#0EA5E9',
   },

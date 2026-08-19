@@ -6,6 +6,27 @@ import SectionHeader from './SectionHeader';
 
 const caseStudies = [
   {
+    id: 'securecode',
+    title: 'SecureCode',
+    tagline: 'Ship faster, stay secure',
+    description: 'Current company. As Co-Founder | AI & Business Researcher, I help shape SecureCode so teams can use AI-assisted development without giving up security.',
+    problem: 'AI can draft an entire app in minutes, but that speed often ships insecure code, skipped reviews, and unclear ownership of what is safe to deploy.',
+    solution: 'Building SecureCode at usesecurecode.tech as a product that keeps security in the loop while developers ship faster with AI-assisted workflows.',
+    aiIntegration: 'Researching how AI-generated code is reviewed, secured, and adopted in real product teams, then turning those findings into product decisions.',
+    impact: 'Live product at usesecurecode.tech. Role is full-time in Alexandria: Co-Founder | AI & Business Researcher @ SecureCode.',
+    future: 'Scale SecureCode as the default way teams ship AI-assisted software with security as a first-class constraint.',
+    color: '#22C55E',
+    icon: '🛡️',
+    tags: ['Startup', 'AI', 'Security', 'Product Research'],
+    architecture: [
+      { label: 'Role', value: 'Co-Founder' },
+      { label: 'Focus', value: 'AI & Business Research' },
+      { label: 'Product', value: 'usesecurecode.tech' },
+      { label: 'Status', value: 'Current' },
+    ],
+    award: 'Current role · Co-Founder | AI & Business Researcher @ SecureCode',
+  },
+  {
     id: 'medoniq',
     title: 'Medoniq',
     tagline: 'AI-Powered Digital Health Platform',
