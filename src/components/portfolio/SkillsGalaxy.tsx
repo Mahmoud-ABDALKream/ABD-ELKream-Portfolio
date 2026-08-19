@@ -62,8 +62,6 @@ const skills: Skill[] = [
 
 const categories = ['All', 'Languages', 'Frontend', 'Backend', 'Design', 'Cloud', 'Mobile & IoT'];
 
-const tallIndexes = new Set([0, 3, 8, 11, 16, 21, 27, 32]);
-
 function MarqueeRow({ items, reverse = false, duration = 42 }: { items: string[]; reverse?: boolean; duration?: number }) {
   const loop = [...items, ...items];
 
@@ -90,12 +88,10 @@ function MarqueeRow({ items, reverse = false, duration = 42 }: { items: string[]
 function SkillCard({
   skill,
   index,
-  isTall,
   onClick,
 }: {
   skill: Skill;
   index: number;
-  isTall: boolean;
   onClick: () => void;
 }) {
   const cardRef = useRef<HTMLButtonElement>(null);
@@ -120,7 +116,7 @@ function SkillCard({
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.03, 0.35) }}
       whileHover={{ y: -4 }}
-      className="group relative h-full overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] text-left transition-colors hover:border-white/[0.14]"
+      className="group relative h-full min-h-[208px] overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] text-left transition-colors hover:border-white/[0.14]"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -130,21 +126,21 @@ function SkillCard({
             : 'transparent',
         }}
       />
-      <div className={`relative flex h-full flex-col p-4 md:p-5 ${isTall ? 'min-h-[184px]' : 'min-h-[148px]'}`}>
+      <div className="relative flex h-full min-h-[208px] flex-col p-4 md:p-5">
         <div className="mb-3 flex items-start justify-between gap-3">
           <span
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-[11px] font-semibold"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] text-[11px] font-semibold"
             style={{ color: skill.color, background: `${skill.color}14` }}
           >
             {skill.name.slice(0, 2).toUpperCase()}
           </span>
-          <span className="text-[10px] uppercase tracking-[0.14em] text-white/30">{skill.years}</span>
+          <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-white/30">{skill.years}</span>
         </div>
-        <h3 className="text-sm font-medium tracking-tight text-white break-words leading-snug">{skill.name}</h3>
+        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-medium leading-snug tracking-tight text-white">
+          {skill.name}
+        </h3>
         <p className="mt-1 text-[11px] text-white/35">{skill.category}</p>
-        {isTall && (
-          <p className="mt-3 line-clamp-3 text-[12px] leading-5 text-white/40">{skill.description}</p>
-        )}
+        <p className="mt-2 line-clamp-2 text-[12px] leading-5 text-white/40">{skill.description}</p>
         <div className="mt-auto pt-4">
           <div className="mb-1.5 flex items-center justify-between text-[10px] text-white/35">
             <span>Proficiency</span>
@@ -354,28 +350,16 @@ export default function SkillsGalaxy() {
 
         <CategoryFilter active={activeCategory} onChange={setActiveCategory} />
 
-        <motion.div layout className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25 }}
-                className={`h-full ${tallIndexes.has(skills.indexOf(skill)) && activeCategory === 'All' ? 'md:row-span-2' : ''}`}
-              >
-                <SkillCard
-                  skill={skill}
-                  index={index}
-                  isTall={tallIndexes.has(skills.indexOf(skill)) && activeCategory === 'All'}
-                  onClick={() => setSelectedSkill(skill)}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-3 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {filtered.map((skill, index) => (
+            <SkillCard
+              key={skill.name}
+              skill={skill}
+              index={index}
+              onClick={() => setSelectedSkill(skill)}
+            />
+          ))}
+        </div>
 
         <div className="mt-12 flex flex-wrap gap-8 md:gap-12">
           {[
