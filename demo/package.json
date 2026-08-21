@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node record-demo.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.54.2"
+  }
+}

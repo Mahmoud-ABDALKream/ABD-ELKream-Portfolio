@@ -1,0 +1,19 @@
+Hi. This is my live portfolio. I'm Mahmoud ABD ELKream. I live in Alexandria, and I design and ship product interfaces — healthcare, water systems, EdTech. Right now I'm a co-founder at SecureCode. You're not looking at slides. This is the real site.
+
+I used to treat a portfolio like a gallery. Pretty frames, weak stories. This version is the opposite. You can walk the path, open a case, and click through to a product that actually exists.
+
+Here's the journey. I started freelancing at sixteen on Upwork. Then competitions, then AquaFlow, then XOperations and first place for Egypt at AAFFIAT. Then Prepify for my classmates, and now SecureCode full time. It's one line of work, not a random list of badges.
+
+The research panel is where I slow down. Each case has a problem and a system. SecureCode is the current job: help teams use AI-assisted code without giving up security. Medoniq is the family health product. I'm clicking it so you can read the brief, not just the logo.
+
+Impact is numbers I can defend. Prepify has more than a thousand students. ECPC top nine in Egypt, three years. Ten-plus shipped projects. If the live URL dies, the number shouldn't stay. That's the rule.
+
+Now the part I care about. I'm opening Projects, and I'm clicking Medoniq. You don't get a bigger screenshot. You get why it exists, who it's for, the problem, the solution, and what shipped. There's a live link because medoniq.app is public. That's the design decision I would make again.
+
+A gallery is faster to build and easier to fake. A case overlay is slower, and it forces me to say whether the thing is real. AquaFlow has aquaflow.me. Prepify has a Vercel URL. AccessMap is public. If I can't point at a URL, I don't pretend.
+
+Honest limitation, on camera. This site does not send email. Contact is a little terminal and a mailto link. There's no form, no provider, no spam filter. Prisma in the repo is leftover starter code. The page is static TypeScript. Some cards are design-only — WEflex, Serinia. They don't get a fake live button. The cost is coverage. A reviewer who wants every card to open a production app will notice the gaps. That's fair.
+
+I'm closing the case and going to contact. GitHub, LinkedIn, SecureCode, email. This repo is ABD-ELKream-Portfolio. The job agent is a different project, Research Scout. It ranks roles for me. It never submits an application.
+
+That's the live walk. Built with AI as a partner. Checked by me — including the part where I refused to fake a deploy.

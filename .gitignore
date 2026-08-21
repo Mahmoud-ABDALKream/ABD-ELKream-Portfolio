@@ -74,3 +74,7 @@ all_projects_search.json
 all_repos_search.json
 .db/db/*.db
 .zscripts/dev.pid
+
+# Demo binaries (regenerate locally; do not commit MP4/WebM)
+demo/out/
+demo/node_modules/
