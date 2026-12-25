@@ -1,10 +1,23 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import type { ProjectData } from './ProjectDetail';
-import SectionHeader from './SectionHeader';
-
+﻿export interface ProjectData {
+  title: string
+  tagline: string
+  description: string
+  why?: string
+  audience?: string
+  problem?: string
+  solution?: string
+  outcome?: string
+  keyFeatures?: string[]
+  techStack: string[]
+  architecture?: { label: string; value: string }[]
+  award?: string
+  github?: string
+  liveDemo?: string
+  image: string
+  liveShot?: boolean
+  color: string
+  emoji: string
+}
 export const projects: ProjectData[] = [
   {
     title: 'Medoniq',
@@ -20,7 +33,7 @@ export const projects: ProjectData[] = [
     solution:
       'Medoniq treats the family as the unit: one account, multiple members, role-based access (parent, child, doctor). Smart reminders and family alerts cover doses. A digital vault holds prescriptions, labs, and history. Shared access lets relatives coordinate from anywhere. The web product (Next.js) and Flutter companion share the same model, with a calm blue UI, large touch targets, and Arabic-ready structure. Research started with interviews of 8 families; the medication-add flow was prototyped in Figma and iterated three times after confusion showed up in testing.',
     outcome:
-      'Won 1st Place and the Promising Startup Award at iSchool Startup Teens 2025, pitched at the British University in Egypt with judges from Microsoft, WE, and Arab Academy. The live site at medoniq.app is the public face of the product, download, how it works, and the family-care story.',
+      'Won the Most Promising Project Award at iSchool Startup Teens 2025, pitched at the British University in Egypt with judges from Microsoft, WE, and Arab Academy. The live site at medoniq.app is the public face of the product: download, how it works, and the family-care story.',
     keyFeatures: [
       'Shared family health circle with member roles',
       'Medication reminders, history, and adherence alerts',
@@ -36,7 +49,7 @@ export const projects: ProjectData[] = [
       { label: 'API', value: 'REST + Node.js' },
       { label: 'Database', value: 'PostgreSQL' },
     ],
-    award: 'iSchool Startup Teens 2025, 1st Place + Promising Startup Award',
+    award: 'Most Promising Project Award, iSchool Startup Teens Finals 2025',
     github: 'https://github.com/Mahmoud-ABDALKream/Medoniq',
     liveDemo: 'https://www.medoniq.app',
     image: '/projects/medoniq-live.png',
@@ -91,7 +104,7 @@ export const projects: ProjectData[] = [
     solution:
       'A mobile-first UI system: cobalt blue + white, large cards, bottom nav (home, messages, profile, calendar). Doctor profiles with experience and ratings; appointment lists with confirm/cancel; heart-rate and steps charts; upload success states for labs and scans; a map to choose a lab; an in-app card for payment. Role-based members stay consistent with the web data model. Screens were designed in Figma as a healthcare-grade kit, then implemented in Flutter.',
     outcome:
-      'Part of the Medoniq system that won iSchool 2025 1st Place. The collage of screens is the design source of truth for the companion app; the live web product at medoniq.app is the public download path.',
+      'Part of the Medoniq system that won the Most Promising Project Award at iSchool 2025. The collage of screens is the design source of truth for the companion app; the live web product at medoniq.app is the public download path.',
     keyFeatures: [
       'Appointment booking and doctor profiles',
       'Heart-rate and steps analytics',
@@ -107,7 +120,7 @@ export const projects: ProjectData[] = [
       { label: 'Domain', value: 'Family healthcare' },
       { label: 'Access', value: 'Role-based members' },
     ],
-    award: 'Part of Medoniq, iSchool 2025 1st Place',
+    award: 'Part of Medoniq, which won the Most Promising Project Award at iSchool Startup Teens 2025',
     liveDemo: 'https://www.medoniq.app',
     image: '/projects/medoniq-app.png',
     color: '#2563EB',
@@ -325,7 +338,7 @@ export const projects: ProjectData[] = [
     title: 'Prepify',
     tagline: 'Exam review for Borg El Arab University students',
     description:
-      'Prepify is a live quiz platform I built for classmates: 770+ questions across five CS subjects, instant grading, model answers, progress, and an admin analytics layer for at-risk students. Review. Solve. Master.',
+      'Prepify is a live quiz platform I built for classmates: 773 questions across five CS subjects, instant grading, model answers, progress, and an admin analytics layer for at-risk students. Review. Solve. Master.',
     why:
       'I built Prepify because exam prep at BATU was still PDFs and guesswork. Students did not know if they were ready; instructors did not know who was failing silently. I wanted a product our cohort would actually open the night before Cyber Security or C Programming, with explanations, not just a score.',
     audience:
@@ -333,11 +346,11 @@ export const projects: ProjectData[] = [
     problem:
       'Passive notes do not train exam behavior. There was no single place for MCQ, true/false, essays, code, and fill-in-the-blank with immediate feedback. Weak students were invisible until the final. Arabic/English technical subjects were scattered across WhatsApp dumps.',
     solution:
-      'A Next.js + Supabase + Prisma platform: five subjects (Microsoft Office, C Programming, IoT, Technical English 2, Cyber Security 2), 37 sections, 1100 total marks, 773+ questions. Auto-grade objective items; syntax-highlighted code writing; reveal model solutions; track scores. Latest path includes AI grading on the Office quiz. Admin APIs for at-risk detection, readiness, CSV export. Feedback and leaderboard close the loop.',
+      'A Next.js + Supabase + Prisma platform: five subjects (Microsoft Office, C Programming, IoT, Technical English 2, Cyber Security 2), 37 sections, 1100 total marks, 773 questions. Auto-grade objective items; syntax-highlighted code writing; reveal model solutions; track scores. Latest path includes AI grading on the Office quiz. Admin APIs for at-risk detection, readiness, CSV export. Feedback and leaderboard close the loop.',
     outcome:
       'Live at prepify-batu.vercel.app, used by 1,000+ students, MIT-licensed. A working EdTech product with a public quiz surface and instructor analytics, not a prototype.',
     keyFeatures: [
-      '773+ questions across 5 CS subjects and 37 sections',
+      '773 questions across 5 CS subjects and 37 sections',
       'MCQ, true/false, essay, code, and fill-in-the-blank',
       'Instant auto-grading and model solutions',
       'AI grading path on Microsoft Office quiz',
@@ -351,7 +364,7 @@ export const projects: ProjectData[] = [
       { label: 'Database', value: 'PostgreSQL + Prisma' },
       { label: 'UI', value: 'shadcn/ui + Tailwind' },
     ],
-    award: '1,000+ active users · MIT License · 773+ questions',
+    award: '1,000+ students · MIT License · 773 questions',
     github: 'https://github.com/Mahmoud-ABDALKream/prepify',
     liveDemo: 'https://prepify-batu.vercel.app/',
     image: '/projects/prepify-web.png',
@@ -397,161 +410,3 @@ export const projects: ProjectData[] = [
     emoji: '🗺️',
   },
 ];
-
-function siteHost(url?: string) {
-  if (!url) return '';
-  try {
-    return new URL(url).host.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-}
-
-function ProjectCard({
-  project,
-  index,
-  onClick,
-  featured = false,
-}: {
-  project: ProjectData;
-  index: number;
-  onClick: () => void;
-  featured?: boolean;
-}) {
-  const liveHost = project.liveShot ? siteHost(project.liveDemo) : '';
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      whileHover={{ y: -6 }}
-      transition={{ delay: index * 0.06, duration: 0.5 }}
-      onClick={onClick}
-      className={`group cursor-pointer overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] transition-colors hover:border-white/[0.12] ${
-        featured ? 'md:col-span-2 lg:col-span-3' : ''
-      }`}
-      data-cursor-pointer
-    >
-      <div className={featured ? 'grid h-full lg:grid-cols-2' : 'flex h-full flex-col'}>
-        <div className={`relative overflow-hidden ${featured ? 'h-56 lg:h-full min-h-[240px]' : 'h-[13.5rem]'} ${liveHost ? 'bg-[#111]' : 'bg-[#0a0a0a]'}`}>
-          {liveHost ? (
-            <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-1.5 border-b border-white/10 bg-[#1a1a1a] px-3 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
-              <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-white/[0.07] px-2 py-0.5 text-[10px] text-white/40">
-                {liveHost}
-              </span>
-            </div>
-          ) : null}
-          <div className={`absolute inset-0 ${liveHost ? 'top-7' : ''}`}>
-            <Image
-              src={project.image}
-              alt={`${project.title} website`}
-              fill
-              sizes={featured ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'}
-              className="object-cover object-top"
-              priority={featured || Boolean(liveHost)}
-            />
-          </div>
-          {liveHost ? null : (
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/55 via-transparent to-transparent" />
-          )}
-          {project.award && (
-            <span className="absolute bottom-3 left-3 z-10 rounded-md border border-white/10 bg-black/45 px-2 py-1 text-[11px] text-white/70 backdrop-blur-sm">
-              Awarded
-            </span>
-          )}
-        </div>
-
-        <div className="flex flex-1 flex-col p-4 sm:p-5 md:p-6">
-          <h3 className="text-lg font-semibold tracking-tight text-white">{project.title}</h3>
-          <p className="mt-1 text-sm" style={{ color: project.color }}>
-            {project.tagline}
-          </p>
-          <p className="mt-3 line-clamp-3 text-sm leading-6 text-white/45">
-            {project.description}
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, featured ? 6 : 4).map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-white/[0.06] px-2 py-0.5 text-[11px] text-white/40"
-              >
-                {tag}
-              </span>
-            ))}
-            {project.techStack.length > (featured ? 6 : 4) && (
-              <span className="rounded-md px-2 py-0.5 text-[11px] text-white/25">
-                +{project.techStack.length - (featured ? 6 : 4)}
-              </span>
-            )}
-          </div>
-
-          <div className="mt-auto flex items-center gap-4 pt-5 text-xs text-white/40">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="hover:text-white/70"
-              >
-                GitHub
-              </a>
-            )}
-            {project.liveDemo && (
-              <a
-                href={project.liveDemo}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="hover:opacity-80"
-                style={{ color: project.color }}
-              >
-                Live demo
-              </a>
-            )}
-            <span className="ml-auto text-white/30 transition-colors group-hover:text-white/60">
-              View case →
-            </span>
-          </div>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
-interface ProjectsSectionProps {
-  onProjectClick?: (project: ProjectData) => void;
-}
-
-export default function ProjectsSection({ onProjectClick }: ProjectsSectionProps) {
-  return (
-    <section id="projects" className="section-shell">
-      <div className="section-inner">
-        <SectionHeader
-          index="05"
-          label="Work"
-          title="Products I designed"
-          highlight="and shipped"
-          description="Each case is the problem, why it exists, who it serves, and what shipped, HealthTech, IoT, EdTech, events, and commerce."
-        />
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              index={index}
-              featured={index === 0}
-              onClick={() => onProjectClick?.(project)}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}

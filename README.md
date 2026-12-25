@@ -1,8 +1,8 @@
-# Mahmoud ABD ELKream — Portfolio
+﻿# Mahmoud ABD ELKream — Portfolio
 
-This is the personal site of **Mahmoud ABD ELKream**, a junior Front-End Developer and Product Designer in Alexandria, Egypt. Current role: Co-Founder | AI & Business Researcher at [SecureCode](https://www.usesecurecode.tech/).
+This is the personal site of **Mahmoud ABD ELKream**, a junior Front-End Developer and Product Designer in Alexandria, Egypt. Current role: Co-Founder | AI & Business Researcher at [SecureCode](https://www.usesecurecode.com/).
 
-It is a single-page product site, not a screenshot dump. Reviewers can walk the journey, open research cases, and click a project to read why it exists, who it is for, the problem, the system, and what shipped.
+It is a single-page site written like a review report: a summary with the key numbers first, then findings (one per project, each with the problem, what was done, and a result), verified results, a short timeline, and one way to get in touch.
 
 **Live:** [mahmoud-ahmed-abdelkream.vercel.app](https://mahmoud-ahmed-abdelkream.vercel.app) · [abdelkream-portfolio.vercel.app](https://abdelkream-portfolio.vercel.app)  
 **Source:** [github.com/Mahmoud-ABDALKream/ABD-ELKream-Portfolio](https://github.com/Mahmoud-ABDALKream/ABD-ELKream-Portfolio)
@@ -16,25 +16,27 @@ Related agent (capstone pipeline, never auto-applies): [Research Scout](https://
 
 ## Description
 
-**Who it is for.** Hiring managers, university reviewers, and collaborators who need proof of shipped HealthTech, IoT, EdTech, and design work — not a template with lorem ipsum.
+**Who it is for.** Hiring managers, university reviewers, and collaborators who need proof of shipped work rather than a template.
 
-**What it does**
+**What the page contains**
 
-1. **Hero** — name, rotating roles, live status, entry into the rest of the page.
-2. **Journey** — 2021 freelance → competitions → AquaFlow → XOperations / AAFFIAT → SecureCode.
-3. **Research cases** — SecureCode, Medoniq, AquaFlow, Cascade, XOperations, each with problem / system / impact.
-4. **Impact** — countable claims (Prepify 1,000+ users, ECPC Top 9, 10+ shipped projects).
-5. **Skills** — filterable stack with years and a short “where I actually used this.”
-6. **Projects** — click a card for a full case overlay (why, audience, problem, solution, outcome, live URL when one exists).
-7. **Vision + contact** — narrative, then GitHub / LinkedIn / SecureCode / email.
+1. **Summary**: name, current role, and four numbers above the fold (1st place for Egypt at AAFFIAT, 1,000+ students on Prepify, 773 questions, 10+ products shipped).
+2. **Findings**: six projects in one template. Each has a problem, what I did, and a result with a figure. A native `<details>` block opens the full case.
+3. **Also built**: smaller builds and design cases that have no headline number.
+4. **Verified results**: competitions and awards with year and placing.
+5. **Timeline**: four stops from 2021 to 2026.
+6. **Recommendations** and **Tools**: what I am looking for next and what I use.
+7. **Contact**: one email address, a copy button, and an optional CV button.
 
-**Guardrail.** Live-demo links are only on products that have a public URL. Design-only cases (WEflex, Serinia, some event UIs) stay design cases. The site does not invent a deployment.
+**Guardrail.** A project is a finding only if it has a real figure. Everything else goes to "Also built". Live links appear only for products that have a public URL.
+
+**Design.** Light paper background, one red accent, a grotesque for text and a monospace only for figures and labels. No preloader, custom cursor, particle canvas, or scroll hijacking. The page is server-rendered; the only custom client component is the copy-email button.
 
 ---
 
 ## Installation
 
-A stranger with **Node.js 20+** can reproduce this on Windows, macOS, or Linux. You do **not** need Prisma, SQLite, or a database. Those files are leftover scaffold and are unused by the page.
+Node.js 20 or newer. No database or `.env` is needed.
 
 ```bash
 git clone https://github.com/Mahmoud-ABDALKream/ABD-ELKream-Portfolio.git
@@ -43,91 +45,60 @@ npm install
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000). Wait for the short preloader. You should see the dark hero and the name **Mahmoud ABD ELKream**.
+Open [http://localhost:3000](http://localhost:3000).
 
-`bun install` / `bun run dev` also work. Ignore `db:push` unless you are experimenting with the unused Prisma schema.
+Checks before a pull request:
 
-No `.env` is required for the portfolio itself.
+```bash
+npx tsc --noEmit
+npm run build
+```
 
 ---
 
-## Usage
+## Editing the content
 
-**Walk the site (what the demo video does)**
+| What | Where |
+|---|---|
+| Name, current role, email, links, CV path | `src/lib/identity.ts` |
+| Summary numbers, findings, awards, timeline, next steps | `src/data/report.ts` |
+| Long-form case text shown under "Read the full case" | `src/data/projects.ts` |
+| Tools list | `src/data/stack.ts` |
+| Colors and type | `src/app/globals.css`, `src/app/layout.tsx` |
 
-1. Open the live URL or `localhost:3000`.
-2. Use the top nav: Journey → Research → Impact → Skills → Projects → Vision → Contact.
-3. In Research, click **Medoniq** or **SecureCode** and read the problem / solution panel.
-4. In Projects, click **Medoniq** (featured card). The overlay is the case, not a lightbox of one image.
-5. Follow a **Live demo** link (Medoniq, AquaFlow, Prepify, AccessMap, SecureChat) in a new tab. Close the overlay with Back or Escape.
-6. At Contact, copy the email or open GitHub / LinkedIn.
+To show a CV button, put the PDF in `public/` and set `CV_URL` in `identity.ts`. While it is `null`, the button is hidden.
 
-**Expected overlay shape**
-
-```
-Medoniq — The Smart Healthcare Platform for Egypt
-Why / Audience / Problem / Solution / Outcome
-Live: https://www.medoniq.app
-GitHub: https://github.com/Mahmoud-ABDALKream/Medoniq
-```
-
-**v2 check a stranger can run without guessing**
-
-Open these claimed live products from the project cards:
-
-| Claim on the site | URL |
-|-------------------|-----|
-| Medoniq | https://www.medoniq.app |
-| AquaFlow | https://www.aquaflow.me/ |
-| Prepify | https://prepify-batu.vercel.app/ |
-| AccessMap Egypt | https://accessmap-egypt.vercel.app |
-| SecureChat | https://refreshedteam.space-z.ai/ |
-| SecureCode (current role) | https://www.usesecurecode.tech/ |
-
-If a card has no Live demo link, treat it as a design case. That is intentional.
+The title appears in one place, `CURRENT_ROLE`, and is reused by the hero, page title, and social preview.
 
 ---
 
 ## Architecture
 
 ```
-Browser
-  └─ Next.js 16 App Router (client page)
-        ├─ Preloader → Hero / Journey / Research / Impact / Skills / Projects / Vision / Contact
-        ├─ Lenis smooth scroll (disabled when prefers-reduced-motion)
-        ├─ Canvas particle field (pauses when the tab is hidden)
-        ├─ Project overlay (why / audience / problem / solution / outcome)
-        └─ Vercel Analytics
+Next.js 16 App Router (server components)
+  ├─ app/layout.tsx          fonts (Schibsted Grotesk, IBM Plex Mono), metadata
+  ├─ app/page.tsx            composes the report sections
+  ├─ components/report/*     Summary, Findings, Results, Timeline, Contact
+  ├─ data/*                  all copy and numbers
+  └─ Vercel Analytics
 ```
 
-- **UI:** Tailwind CSS 4, Framer Motion, shadcn/ui primitives.
-- **Data:** static TypeScript modules (`ProjectsSection`, `identity.ts`, research cases). No CMS, no runtime database.
-- **API:** `GET /api` returns `{ message: "Hello, world!" }` only. Contact is `mailto:` plus social links, not a form backend.
-- **Deploy:** Vercel, `next build`.
-
-The agent work (job gather → read → score → filter → format) lives in a **separate** repo: [research-scout](https://github.com/Mahmoud-ABDALKream/research-scout). This site is the identity and case surface.
-
----
-
-## V2 eval results
-
-This repo is a portfolio, not a scoring agent. The check is: **claimed live products still resolve**, and **design-only cards do not fake a URL**.
-
-Checked while writing this README (August 2026): Medoniq, AquaFlow, Prepify, AccessMap, and the portfolio itself return public pages. Research Scout’s mechanical eval (seniority penalty **6/6**) is at `/api/scout/eval` on the Scout app, not here.
+- **UI:** Tailwind CSS 4. Next.js `next/image` for screenshots.
+- **No runtime database.** `GET /api` returns a hello message only.
+- **Deploy:** Vercel, `next build`. TypeScript errors fail the build.
 
 ---
 
 ## Limitations
 
-- **No contact API.** The terminal block and mailto are the contact path. There is no authenticated form, spam protection, or email provider.
-- **Prisma / SQLite is unused.** `prisma/schema.prisma` and `src/lib/db.ts` are leftover from a starter. Do not treat them as product architecture.
-- **Some cases are design-only.** WEflex, Serinia, TEDx, IEEE, HealthTrack are UI systems. They do not all have a production URL.
-- **TypeScript build ignores errors** (`ignoreBuildErrors: true` in `next.config.ts`). That is a real quality gap, not a feature.
-- **`package.json` still lists Three.js.** The live page uses CSS, SVG, and a 2D canvas field instead. AquaFlow’s 3D work is on the AquaFlow product, not this homepage.
-- **Motion.** A short preloader and Lenis scrolling can feel heavy on low-end phones. `prefers-reduced-motion` turns Lenis off; the particle field still mounts.
+- Contact is `mailto:` plus social links. There is no form backend.
+- `prisma/` and `src/lib/db.ts` are leftovers from a starter and are unused.
+- `src/components/ui/` holds unused shadcn components, and two of them (`carousel`, `use-mobile`) trigger lint errors.
+- `package.json` still lists Three.js and React Three Fiber. The page no longer uses them.
+- `demo/` and `output/playwright/` scripts were written for the previous dark design and need updating before reuse.
+- Design-only cases (Serinia, WEflex, HealthTrack, TEDx, IEEE) have no production URL.
 
 ---
-
 ## AI transparency
 
 Cursor drafted layout, copy passes, and this README. Mahmoud specified the identity line, which products are live vs design-only, and that the site must not auto-apply anywhere (that rule belongs to Scout). He checked the live URLs and the case copy against the actual products.
@@ -141,3 +112,4 @@ Index, demo script, retrospective, and build-in-public draft: [`docs/DELIVERABLE
 ## License
 
 Personal portfolio. © Mahmoud ABD ELKream.
+
