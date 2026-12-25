@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { CURRENT_ROLE } from "@/lib/identity";
+import { CURRENT_ROLE, NAME, SITE_URL } from "@/lib/identity";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const grotesk = Schibsted_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -20,20 +21,24 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#fafaf7",
 };
 
+const description = `${CURRENT_ROLE}. 1st place for Egypt at AAFFIAT, and Prepify, an exam platform used by 1,000+ students.`;
+
 export const metadata: Metadata = {
-  title: `Mahmoud ABD ELKream | ${CURRENT_ROLE}`,
-  description: `${CURRENT_ROLE} · Front-End Developer · HealthTech & IoT Builder · IT Student at Borg El Arab University of Technology · Alexandria, Egypt`,
-  keywords: ["Front-End Developer", "UI/UX Designer", "HealthTech", "IoT", "Startup Founder", "SecureCode", "XOperations", "Portfolio", "Mahmoud ABD ELKream", "AAFFIAT"],
-  authors: [{ name: "Mahmoud ABD ELKream" }],
+  metadataBase: new URL(SITE_URL),
+  title: `${NAME} | ${CURRENT_ROLE}`,
+  description,
+  keywords: ["SecureCode", "XOperations", "Prepify", "Medoniq", "AquaFlow", "Portfolio", NAME, "Alexandria", "Egypt"],
+  authors: [{ name: NAME }],
   icons: {
     icon: "/logo.svg",
     apple: "/projects/profile-photo.png",
   },
   openGraph: {
-    title: `Mahmoud ABD ELKream | ${CURRENT_ROLE}`,
-    description: `${CURRENT_ROLE}. From winning 1st place for Egypt at AAFFIAT to building products serving 1,000+ users.`,
+    title: `${NAME} | ${CURRENT_ROLE}`,
+    description,
     type: "website",
   },
 };
@@ -44,10 +49,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-[#050505] text-foreground overflow-x-hidden`}
-      >
+    <html lang="en" className={`${grotesk.variable} ${plexMono.variable}`}>
+      <body className="font-sans antialiased">
         {children}
         <Analytics />
       </body>
